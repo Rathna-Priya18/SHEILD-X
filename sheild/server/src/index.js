@@ -15,7 +15,7 @@ const app = express();
 
 // ============ MIDDLEWARE ============
 app.use(cors({
-  origin: process.env.WEB_URL || "*",
+  origin: (origin, callback) => callback(null, true),
   methods: ["GET", "POST", "PUT", "DELETE"],
   credentials: true,
 }));
@@ -56,7 +56,7 @@ app.use((req, res) => {
 const server = createServer(app);
 const io = new Server(server, {
   cors: {
-    origin: process.env.WEB_URL || "*",
+    origin: (origin, callback) => callback(null, true),
     methods: ["GET", "POST"],
     credentials: true,
   },
