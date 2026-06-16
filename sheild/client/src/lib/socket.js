@@ -1,8 +1,17 @@
 import { io } from "socket.io-client";
 
-const SOCKET_URL =
-  import.meta.env.VITE_SOCKET_URL ||
-  (import.meta.env.VITE_API_URL || "http://localhost:5000/api").replace(/\/api\/?$/, "");
+const getSocketURL = () => {
+  if (window.location.hostname.includes("serveousercontent.com")) {
+    return "https://c7793ffeb151a596-27-62-18-1.serveousercontent.com";
+  }
+  if (window.location.hostname.includes("loca.lt")) {
+    return "https://deep-jeans-think.loca.lt";
+  }
+  return import.meta.env.VITE_SOCKET_URL ||
+    (import.meta.env.VITE_API_URL || "http://localhost:5000/api").replace(/\/api\/?$/, "");
+};
+
+const SOCKET_URL = getSocketURL();
 
 let socket = null;
 

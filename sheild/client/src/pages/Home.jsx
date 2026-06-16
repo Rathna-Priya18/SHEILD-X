@@ -289,11 +289,11 @@ export default function Home() {
             </div>
             <div
               className={`flex items-center gap-1 text-[10px] font-bold ${
-                isLive ? "text-emerald-400" : "text-amber-400"
+                isLive ? "text-emerald-400" : manualLocation ? "text-blue-400" : "text-amber-400"
               }`}
             >
               <Radio className="w-3 h-3" />
-              {isLive ? "LIVE" : status === "denied" ? "DENIED" : "EST."}
+              {isLive ? "LIVE" : manualLocation ? "MANUAL" : status === "denied" ? "DENIED" : "EST."}
             </div>
           </motion.div>
 

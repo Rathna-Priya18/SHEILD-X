@@ -1,8 +1,22 @@
 import axios from "axios";
 
+const getBaseURL = () => {
+  if (window.location.hostname.includes("serveousercontent.com")) {
+    return "https://c7793ffeb151a596-27-62-18-1.serveousercontent.com/api";
+  }
+  if (window.location.hostname.includes("loca.lt")) {
+    return "https://deep-jeans-think.loca.lt/api";
+  }
+  return import.meta.env.VITE_API_URL || "http://localhost:5000/api";
+};
+
 const API = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || "http://localhost:5000/api",
+  baseURL: getBaseURL(),
   timeout: 10000,
+  headers: {
+    "serveo-skip-browser-warning": "true",
+    "bypass-tunnel-reminder": "true"
+  }
 });
 
 API.interceptors.request.use((config) => {
